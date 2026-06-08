@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "embedded-advisor-engine"
+version = "1.0.0"
+description = "An embeddable in-app coaching/nudge engine: event->category routing, a 6-layer suppression model, multi-axis gating, isolated pluggable personas, swappable delivery adapters, and a pluggable repository."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Tarun Bhasin" }]
+keywords = ["coaching", "nudge", "in-app-guidance", "onboarding", "suppression", "advisor", "hints", "engagement"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+# Optional production persistence backend (the engine itself needs none of these):
+postgres = ["psycopg[binary]>=3.1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/embedded_advisor_engine"]
